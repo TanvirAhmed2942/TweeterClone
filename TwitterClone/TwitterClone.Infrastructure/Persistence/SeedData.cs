@@ -9,9 +9,9 @@ namespace TwitterClone.Infrastructure.Persistence
         {
             return new Role[]
             {
-                new Role(Guid.Parse("0de2e620-3b56-42db-ba52-62d1849234ea")){RoleName= RoleNames.Admin},
-                new Role(Guid.Parse("5e74994f-5528-4cca-913b-b25d90e1dcf1")){RoleName = RoleNames.Moderator},
-                new Role(Guid.Parse("b9d25054-8918-4131-bf18-a3cd86d1e85f")){RoleName = RoleNames.User}
+                new Role(Guid.Parse("f8685b0c-1caa-4af6-b985-4645b3d4d5e1")) { RoleName = RoleNames.Admin },
+                new Role(Guid.Parse("f8685b0c-1caa-4af6-b985-4645b3d4d5e2")) { RoleName = RoleNames.Moderator },
+                new Role(Guid.Parse("f8685b0c-1caa-4af6-b985-4645b3d4d5e3")) { RoleName = RoleNames.User },
             };
         }
 
@@ -19,27 +19,25 @@ namespace TwitterClone.Infrastructure.Persistence
         {
             return new Permission[]
             {
-                new Permission(Guid.Parse("0de2e620-3b56-42db-ba52-62d184923401")){PermissionName = PermissionNames.UsersRead},
-                new Permission(Guid.Parse("5e74994f-5528-4cca-913b-b25d90e1dc02")){PermissionName = PermissionNames.RolesManage},
-                new Permission(Guid.Parse("b9d25054-8918-4131-bf18-a3cd86d1e803")){PermissionName = PermissionNames.UsersDelete}
+                new Permission(Guid.Parse("3785201b-77e4-4474-ae0e-dff2c697b111")) { PermissionName = PermissionNames.UsersRead },
+                new Permission(Guid.Parse("3785201b-77e4-4474-ae0e-dff2c697b112")) { PermissionName = PermissionNames.RolesManage },
+                new Permission(Guid.Parse("3785201b-77e4-4474-ae0e-dff2c697b113")) { PermissionName = PermissionNames.UsersDelete },
             };
         }
 
-        public static RolePermissoin[] RolePermissoins()
+        public static RolePermissoin[] RolePermissions()
         {
             return new RolePermissoin[]
             {
-                new RolePermissoin(Guid.Parse("b9d25054-8918-4131-bf18-a3cd86d1e501")){RoleId = Guid.Parse("0de2e620-3b56-42db-ba52-62d1849234ea"),PermissionId = Guid.Parse("0de2e620-3b56-42db-ba52-62d184923401")},
-                new RolePermissoin(Guid.Parse("b9d25054-8918-4131-bf18-a3cd86d1e502")){RoleId = Guid.Parse("0de2e620-3b56-42db-ba52-62d1849234ea"),PermissionId = Guid.Parse("5e74994f-5528-4cca-913b-b25d90e1dc02")},
-                new RolePermissoin(Guid.Parse("b9d25054-8918-4131-bf18-a3cd86d1e503")){RoleId = Guid.Parse("0de2e620-3b56-42db-ba52-62d1849234ea"),PermissionId = Guid.Parse("b9d25054-8918-4131-bf18-a3cd86d1e803")},
+                // Admin: everything
+                new RolePermissoin(Guid.Parse("f247cc68-9264-469e-8931-43f679f1f8c7")) { RoleId = Guid.Parse("f8685b0c-1caa-4af6-b985-4645b3d4d5e7"), PermissionId = Guid.Parse("3785201b-77e4-4474-ae0e-dff2c697b111") },
+                new RolePermissoin(Guid.Parse("f247cc68-9264-469e-8931-43f679f1f8c8")){ RoleId = Guid.Parse("f8685b0c-1caa-4af6-b985-4645b3d4d5e7"), PermissionId = Guid.Parse("3785201b-77e4-4474-ae0e-dff2c697b112") },
+                new RolePermissoin(Guid.Parse("f247cc68-9264-469e-8931-43f679f1f8c9")) { RoleId = Guid.Parse("f8685b0c-1caa-4af6-b985-4645b3d4d5e7"), PermissionId = Guid.Parse("3785201b-77e4-4474-ae0e-dff2c697b113") },
 
-
-                new RolePermissoin(Guid.Parse("b9d25054-8918-4131-bf18-a3cd86d1e601")){RoleId = Guid.Parse("5e74994f-5528-4cca-913b-b25d90e1dcf1"),PermissionId = Guid.Parse("0de2e620-3b56-42db-ba52-62d184923401")},
-                new RolePermissoin(Guid.Parse("b9d25054-8918-4131-bf18-a3cd86d1e602")){RoleId = Guid.Parse("5e74994f-5528-4cca-913b-b25d90e1dcf1"),PermissionId = Guid.Parse("5e74994f-5528-4cca-913b-b25d90e1dc02")},
-
-
+                // Moderator: read and delete users
+                new RolePermissoin(Guid.Parse("f247cc68-9264-469e-8931-43f679f1f8b7")) { RoleId = Guid.Parse("f8685b0c-1caa-4af6-b985-4645b3d4d5e2"), PermissionId = Guid.Parse("3785201b-77e4-4474-ae0e-dff2c697b111") },
+                new RolePermissoin(Guid.Parse("f247cc68-9264-469e-8931-43f679f1f8b8")) { RoleId = Guid.Parse("f8685b0c-1caa-4af6-b985-4645b3d4d5e2"), PermissionId = Guid.Parse("3785201b-77e4-4474-ae0e-dff2c697b112") }
             };
-
         }
     }
 }

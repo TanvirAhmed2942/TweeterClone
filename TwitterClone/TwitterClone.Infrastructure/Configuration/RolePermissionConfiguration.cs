@@ -21,7 +21,7 @@ namespace TwitterClone.Infrastructure.Configuration
                    .WithMany(rp => rp.RolePermissoins)
                    .HasForeignKey(rp => rp.PermissionId);
 
-            builder.HasData(SeedData.RolePermissoins());
+            builder.HasData(SeedData.RolePermissions());
         }
     }
 }

@@ -5,6 +5,8 @@
         public Guid _userId { get; private set; }
         public Guid _tweetId { get; private set; }
 
+        public List<Tweet> Tweets { get; set; } = new List<Tweet>();
+
         public Bookmark(Guid userId, Guid tweetId) : base(Guid.NewGuid())
         {
             _userId = userId;
