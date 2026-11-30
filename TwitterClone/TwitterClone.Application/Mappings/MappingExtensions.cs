@@ -15,12 +15,14 @@ namespace TwitterClone.Application.Mappings
                 Id = user.Id,
                 FirstName = user.FirstName ?? "",
                 LastName = user.LastName ?? "",
-                Name = $"{user.FirstName ?? ""} {user.LastName ?? ""}".Trim(),
                 Email = user.Email,
                 Gender = user.Gender,
                 Phone = user.Phone,
                 CreatedAt = user.CreatedAt,
-                ModifiedAt = user.ModifiedAt
+                ModifiedAt = user.ModifiedAt,
+                UserName = user.UserName,
+                Bio = user.Bio,
+                AvatarUrl = user.AvatarUrl
             };
         }
 
@@ -35,8 +37,9 @@ namespace TwitterClone.Application.Mappings
                 Id = Guid.NewGuid(),
                 FirstName = user.FirstName ?? "",
                 LastName = user.LastName ?? "",
-                Name = $"{user.FirstName ?? ""} {user.LastName ?? ""}".Trim(),
                 Email = user.Email,
+                UserName = user.UserName,
+
             };
         }
 

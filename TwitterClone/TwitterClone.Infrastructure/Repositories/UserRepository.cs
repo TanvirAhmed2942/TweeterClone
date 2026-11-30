@@ -22,9 +22,7 @@ namespace TwitterClone.Infrastructure.Repositories
                 user.FirstName,
                 user.LastName,
                 user.Email,
-                user.Password,
-                user.Gender,
-                user.Phone
+                user.Password
             );
             _dbContext.Users.Add(newUser);
             _dbContext.SaveChanges();
@@ -64,21 +62,19 @@ namespace TwitterClone.Infrastructure.Repositories
             if (existingUser == null)
                 return null;
 
-            //existingUser.Update(
-            //                     dto.FirstName,
-            //                     dto.LastName,
-            //                     dto.Password,
-            //                     dto.Gender,
-            //                     dto.Phone
-            //                   );
+
 
             existingUser.FirstName = updateUserDto?.FirstName ?? existingUser.FirstName;
             existingUser.LastName = updateUserDto?.LastName ?? existingUser.LastName;
             existingUser.PasswordHash = updateUserDto?.Password ?? existingUser.PasswordHash;
             existingUser.Gender = updateUserDto?.Gender ?? existingUser.Gender;
             existingUser.Phone = updateUserDto?.Phone ?? existingUser.Phone;
+            existingUser.UserName = updateUserDto?.UserName ?? existingUser.UserName;
+            existingUser.Bio = updateUserDto?.Bio ?? existingUser.Bio;
+            existingUser.AvatarUrl = updateUserDto?.AvatarUrl ?? existingUser.AvatarUrl;
 
-
+            existingUser.MarkAsModified();
+            _dbContext.SaveChanges();
 
             return existingUser;
         }

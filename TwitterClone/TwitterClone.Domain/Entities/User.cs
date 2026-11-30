@@ -53,6 +53,12 @@ namespace TwitterClone.Domain.Entities
             set => _phone = value;
         }
 
+
+        public string UserName { get; set; } = String.Empty;
+        public string Bio { get; set; } = String.Empty;
+        public string? AvatarUrl { get; set; } = String.Empty;
+
+
         // EF Core constructor
         private User() : base(Guid.Empty)
         {
@@ -63,17 +69,15 @@ namespace TwitterClone.Domain.Entities
             string firstName,
             string lastName,
             string email,
-            string password,
-            string gender,
-            string phone
+            string password
+
         ) : base(Guid.NewGuid())
         {
             _firstName = firstName;
             _lastName = lastName;
             _email = email;
             _passwordHash = password;
-            _gender = gender;
-            _phone = phone;
+
         }
 
         public void Update(
