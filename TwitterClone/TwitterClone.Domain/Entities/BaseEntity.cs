@@ -13,12 +13,15 @@
             Id = id;
             CreatedAt = DateTime.UtcNow;
         }
-
+        public BaseEntity(Guid id, DateTime createdAt)
+        {
+            Id = id;
+            CreatedAt = createdAt;
+        }
         public void MarkAsModified()
         {
             ModifiedAt = DateTime.UtcNow;
         }
-
 
         public virtual string DescribeRecord()
         {
