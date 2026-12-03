@@ -11,8 +11,8 @@ namespace TwitterClone.Infrastructure.Configuration
         {
             builder.HasIndex(p => p.Id);
 
-            builder.Property(r => r.PermissionName).IsRequired().HasMaxLength(50);
-            builder.HasIndex(r => r.PermissionName).IsUnique();
+            builder.Property(r => r.PermissionNames).IsRequired().HasMaxLength(50);
+            builder.HasIndex(r => r.PermissionNames).IsUnique();
 
             builder.HasData(SeedData.Permissions());
         }

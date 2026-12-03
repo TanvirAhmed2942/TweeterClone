@@ -5,21 +5,24 @@ using TwitterClone.Infrastructure.Persistence;
 
 namespace TwitterClone.Infrastructure.Configuration
 {
-    public class RolePermissionConfiguration : IEntityTypeConfiguration<RolePermissoin>
+    public class RolePermissionConfiguration : IEntityTypeConfiguration<RolePermission>
     {
-        public void Configure(EntityTypeBuilder<RolePermissoin> builder)
+        public void Configure(EntityTypeBuilder<RolePermission> builder)
         {
             builder.ToTable("RolePermissions");
+
+
 
             builder.HasKey(rp => rp.Id);
 
             builder.HasOne(rp => rp.Role)
-                   .WithMany(rp => rp.RolePermissoins)
+                   .WithMany(rp => rp.RolePermissions)
                    .HasForeignKey(rp => rp.RoleId);
 
             builder.HasOne(rp => rp.Permission)
-                   .WithMany(rp => rp.RolePermissoins)
+                   .WithMany(rp => rp.RolePermissions)
                    .HasForeignKey(rp => rp.PermissionId);
+
 
             builder.HasData(SeedData.RolePermissions());
         }

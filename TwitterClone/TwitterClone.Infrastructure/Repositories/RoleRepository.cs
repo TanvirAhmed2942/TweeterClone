@@ -12,9 +12,9 @@ namespace TwitterClone.Infrastructure.Repositories
             _dbContext = dbContext;
         }
 
-        public void AddRolePermission(RolePermissoin rolePermissoin)
+        public void AddRolePermission(RolePermission rolePermission)
         {
-            _dbContext.RolePermissoins.Add(rolePermissoin);
+            _dbContext.RolePermissions.Add(rolePermission);
             _dbContext.SaveChanges();
         }
 
@@ -25,7 +25,7 @@ namespace TwitterClone.Infrastructure.Repositories
 
         public Role? GetRoleByRoleName(string name)
         {
-            var role = _dbContext.Roles.SingleOrDefault(r => r.RoleName == name);
+            var role = _dbContext.Roles.SingleOrDefault(r => r.RoleNames == name);
             return role;
         }
     }

@@ -1,7 +1,10 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using TwitterClone.Api.Data;
 using TwitterClone.Application;
+using TwitterClone.Domain.Constants;
 using TwitterClone.Infrastructure;
 using TwitterClone.Infrastructure.Auth;
 using TwitterClone.Infrastructure.Persistence;
@@ -21,7 +24,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddHttpClient();
 
 var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>() ?? throw new InvalidOperationException("JwtSettings is not configured");
-builder.Services.AddSingleton<JwtSettings>();
+builder.Services.AddSingleton(jwtSettings);
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -38,7 +41,10 @@ builder.Services
             ValidateIssuerSigningKey = true,
             ValidIssuer = jwtSettings.Issuer,
             ValidAudience = jwtSettings.Audience,
-            IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(jwtSettings.SecretKey))
+            IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(jwtSettings.SecretKey)),
+            ClockSkew = TimeSpan.FromSeconds(30),
+            NameClaimType = JwtRegisteredClaimNames.Email,
+            RoleClaimType = RoleNames.ClaimType
         };
     });
 
@@ -63,6 +69,10 @@ if (app.Configuration.GetSection("Database").GetValue<bool>("ApplyMigrationsOnSt
     //dbContext.Database.EnsureCreated();
     await dbContext.Database.MigrateAsync();
 }
+
+SuperAdminSeeder.Seed(
+    app.Services,
+    app.Configuration.GetSection(SuperAdminSettings.SectionName).Get<SuperAdminSettings>());
 
 app.UseHttpsRedirection();
 app.UseAuthentication();

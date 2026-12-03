@@ -8,7 +8,7 @@ using TwitterClone.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace TwitterClone.Infrastructure.Persistence.Migrations
+namespace TwitterClone.Infrastructure.Migrations
 {
     [DbContext(typeof(TwitterCloneDbContext))]
     partial class TwitterCloneDbContextModelSnapshot : ModelSnapshot
@@ -133,12 +133,6 @@ namespace TwitterClone.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("_tweetId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("_userId")
-                        .HasColumnType("uuid");
-
                     b.HasKey("Id");
 
                     b.ToTable("Bookmarks");
@@ -226,7 +220,7 @@ namespace TwitterClone.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("ModifiedBy")
                         .HasColumnType("uuid");
 
-                    b.Property<string>("PermissionName")
+                    b.Property<string>("PermissionNames")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
@@ -235,7 +229,7 @@ namespace TwitterClone.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("Id");
 
-                    b.HasIndex("PermissionName")
+                    b.HasIndex("PermissionNames")
                         .IsUnique();
 
                     b.ToTable("Permissions");
@@ -244,23 +238,23 @@ namespace TwitterClone.Infrastructure.Persistence.Migrations
                         new
                         {
                             Id = new Guid("3785201b-77e4-4474-ae0e-dff2c697b111"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 825, DateTimeKind.Utc).AddTicks(6636),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
-                            PermissionName = "users.read"
+                            PermissionNames = "users.read"
                         },
                         new
                         {
                             Id = new Guid("3785201b-77e4-4474-ae0e-dff2c697b112"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 825, DateTimeKind.Utc).AddTicks(7415),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
-                            PermissionName = "roles.manage"
+                            PermissionNames = "users.delete"
                         },
                         new
                         {
                             Id = new Guid("3785201b-77e4-4474-ae0e-dff2c697b113"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 825, DateTimeKind.Utc).AddTicks(7417),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
-                            PermissionName = "users.delete"
+                            PermissionNames = "roles.manage"
                         });
                 });
 
@@ -315,14 +309,14 @@ namespace TwitterClone.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("ModifiedBy")
                         .HasColumnType("uuid");
 
-                    b.Property<string>("RoleName")
+                    b.Property<string>("RoleNames")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("RoleName")
+                    b.HasIndex("RoleNames")
                         .IsUnique();
 
                     b.ToTable("Roles");
@@ -331,27 +325,34 @@ namespace TwitterClone.Infrastructure.Persistence.Migrations
                         new
                         {
                             Id = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e1"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 827, DateTimeKind.Utc).AddTicks(1564),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
-                            RoleName = "Admin"
+                            RoleNames = "Admin"
                         },
                         new
                         {
                             Id = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e2"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 827, DateTimeKind.Utc).AddTicks(2009),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
-                            RoleName = "Moderator"
+                            RoleNames = "Moderator"
                         },
                         new
                         {
                             Id = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e3"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 827, DateTimeKind.Utc).AddTicks(2011),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
-                            RoleName = "User"
+                            RoleNames = "User"
+                        },
+                        new
+                        {
+                            Id = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d555"),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
+                            RoleNames = "SuperAdmin"
                         });
                 });
 
-            modelBuilder.Entity("TwitterClone.Domain.Entities.RolePermissoin", b =>
+            modelBuilder.Entity("TwitterClone.Domain.Entities.RolePermission", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -386,40 +387,40 @@ namespace TwitterClone.Infrastructure.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("f247cc68-9264-469e-8931-43f679f1f8c7"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 831, DateTimeKind.Utc).AddTicks(5706),
+                            Id = new Guid("0985ea89-e859-421c-ac32-d25ae956464e"),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             PermissionId = new Guid("3785201b-77e4-4474-ae0e-dff2c697b111"),
-                            RoleId = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e7")
+                            RoleId = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e1")
                         },
                         new
                         {
-                            Id = new Guid("f247cc68-9264-469e-8931-43f679f1f8c8"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 831, DateTimeKind.Utc).AddTicks(6546),
+                            Id = new Guid("1401901b-3fe6-4e3f-9854-9c31338de432"),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             PermissionId = new Guid("3785201b-77e4-4474-ae0e-dff2c697b112"),
-                            RoleId = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e7")
+                            RoleId = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e1")
                         },
                         new
                         {
-                            Id = new Guid("f247cc68-9264-469e-8931-43f679f1f8c9"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 831, DateTimeKind.Utc).AddTicks(6549),
+                            Id = new Guid("3850ecbd-8ed0-4f76-a437-e566fd5ed490"),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             PermissionId = new Guid("3785201b-77e4-4474-ae0e-dff2c697b113"),
-                            RoleId = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e7")
+                            RoleId = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e1")
                         },
                         new
                         {
-                            Id = new Guid("f247cc68-9264-469e-8931-43f679f1f8b7"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 831, DateTimeKind.Utc).AddTicks(6551),
+                            Id = new Guid("9f09f2e7-1255-4c97-8a05-3369f1b6290f"),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             PermissionId = new Guid("3785201b-77e4-4474-ae0e-dff2c697b111"),
                             RoleId = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e2")
                         },
                         new
                         {
-                            Id = new Guid("f247cc68-9264-469e-8931-43f679f1f8b8"),
-                            CreatedAt = new DateTime(2026, 11, 30, 7, 43, 43, 831, DateTimeKind.Utc).AddTicks(6553),
+                            Id = new Guid("dbf270d8-faf9-4f66-a180-72f543824190"),
+                            CreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             PermissionId = new Guid("3785201b-77e4-4474-ae0e-dff2c697b112"),
                             RoleId = new Guid("f8685b0c-1caa-4af6-b985-4645b3d4d5e2")
@@ -663,16 +664,16 @@ namespace TwitterClone.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TwitterClone.Domain.Entities.RolePermissoin", b =>
+            modelBuilder.Entity("TwitterClone.Domain.Entities.RolePermission", b =>
                 {
                     b.HasOne("TwitterClone.Domain.Entities.Permission", "Permission")
-                        .WithMany("RolePermissoins")
+                        .WithMany("RolePermissions")
                         .HasForeignKey("PermissionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("TwitterClone.Domain.Entities.Role", "Role")
-                        .WithMany("RolePermissoins")
+                        .WithMany("RolePermissions")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -723,12 +724,12 @@ namespace TwitterClone.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TwitterClone.Domain.Entities.Permission", b =>
                 {
-                    b.Navigation("RolePermissoins");
+                    b.Navigation("RolePermissions");
                 });
 
             modelBuilder.Entity("TwitterClone.Domain.Entities.Role", b =>
                 {
-                    b.Navigation("RolePermissoins");
+                    b.Navigation("RolePermissions");
 
                     b.Navigation("UserRoles");
                 });

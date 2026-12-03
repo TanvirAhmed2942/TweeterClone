@@ -2,8 +2,8 @@
 {
     public class Bookmark : BaseEntity
     {
-        public Guid _userId { get; private set; }
-        public Guid _tweetId { get; private set; }
+        private Guid _userId;
+        private Guid _tweetId;
 
         public List<Tweet> Tweets { get; set; } = new List<Tweet>();
 
