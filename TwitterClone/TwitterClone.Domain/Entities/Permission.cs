@@ -6,8 +6,8 @@
         {
         }
 
-        public required string PermissionName { get; set; }
+        public required string PermissionNames { get; set; }
 
-        public List<RolePermissoin> RolePermissoins { get; set; } = new List<RolePermissoin>();
+        public List<RolePermission> RolePermissions { get; set; } = new List<RolePermission>();
     }
 }

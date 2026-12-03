@@ -18,7 +18,7 @@ namespace TwitterClone.Infrastructure.Repositories
 
         public Permission? GetPermissionByName(string name)
         {
-            var permissions = _dbContext.Permissions.SingleOrDefault(p => p.PermissionName == name);
+            var permissions = _dbContext.Permissions.SingleOrDefault(p => p.PermissionNames == name);
             return permissions;
         }
 

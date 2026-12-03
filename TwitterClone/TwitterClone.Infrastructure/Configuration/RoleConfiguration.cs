@@ -11,8 +11,8 @@ namespace TwitterClone.Infrastructure.Configuration
         {
             builder.HasKey(r => r.Id);
 
-            builder.Property(r => r.RoleName).IsRequired().HasMaxLength(50);
-            builder.HasIndex(r => r.RoleName).IsUnique();
+            builder.Property(r => r.RoleNames).IsRequired().HasMaxLength(50);
+            builder.HasIndex(r => r.RoleNames).IsUnique();
 
             builder.HasData(SeedData.Roles());
         }

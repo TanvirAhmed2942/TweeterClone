@@ -5,9 +5,9 @@
         public Role(Guid id) : base(id) { }
         public Role(Guid id, DateTime createdAt) : base(id, createdAt) { }
 
-        public required string RoleName { get; set; }
+        public required string RoleNames { get; set; }
 
         public List<UserRole> UserRoles { get; set; } = new List<UserRole>();
-        public List<RolePermissoin> RolePermissoins { get; set; } = new List<RolePermissoin>();
+        public List<RolePermission> RolePermissions { get; set; } = new List<RolePermission>();
     }
 }

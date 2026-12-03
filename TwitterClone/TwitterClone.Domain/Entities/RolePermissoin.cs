@@ -1,16 +1,16 @@
 ﻿namespace TwitterClone.Domain.Entities
 {
-    public class RolePermissoin : BaseEntity
+    public class RolePermission : BaseEntity
     {
-        public RolePermissoin(Guid id) : base(id)
+        public RolePermission(Guid id) : base(id)
         {
         }
 
         public required Guid RoleId { get; set; }
         public required Guid PermissionId { get; set; }
 
-        public Role? Role { get; set; }
-        public Permission? Permission { get; set; }
+        public required Role Role { get; set; }
+        public required Permission Permission { get; set; }
 
     }
 }
