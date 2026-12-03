@@ -68,20 +68,20 @@ namespace TwitterClone.Api.Controllers
 
         [HttpPatch("userId:{userId}")]
 
-        public IActionResult PatchUser(
-            [FromRoute] Guid userId,
-            [FromBody] PatchUpdateUserDto patchUpdateUserDto)
-        {
+        //public IActionResult PatchUser(
+        //    [FromRoute] Guid userId,
+        //    [FromBody] PatchUpdateUserDto patchUpdateUserDto)
+        //{
 
-            var user = _userService.PatchUser(userId, patchUpdateUserDto);
+        //    var user = _userService.PatchUser(userId, patchUpdateUserDto);
 
-            if (user == null)
-            {
-                return NotFound($"User not found: {userId}");
-            }
+        //    if (user == null)
+        //    {
+        //        return NotFound($"User not found: {userId}");
+        //    }
 
-            return Ok(user);
-        }
+        //    return Ok(user);
+        //}
 
         [HttpDelete("userId:{userId}")]
         public IActionResult DeleteUser([FromRoute] Guid userId)

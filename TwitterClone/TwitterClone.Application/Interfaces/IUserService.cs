@@ -11,7 +11,7 @@ namespace TwitterClone.Application.Interfaces
         ResponseUserDto? CreateUser(CreateUserDto createUserDto);
 
         ResponseUserDto? UpdateUser(Guid userId, UpdateUserDto updateUserDto);
-        ResponseUserDto? PatchUser(Guid userId, PatchUpdateUserDto patchUpdateUserDto);
+        //ResponseUserDto? PatchUser(Guid userId, PatchUpdateUserDto patchUpdateUserDto);
         bool DeleteUser(Guid userId);
     }
 }

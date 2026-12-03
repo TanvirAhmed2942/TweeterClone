@@ -27,10 +27,14 @@ namespace TwitterClone.Application.DTOs
         [EmailAddress]
         public required string Email { get; set; }
 
-        public string Gender { get; set; } = "";
-        public string Phone { get; set; } = "";
-
         public required string Password { get; set; }
+
+        [Required]
+        [StringLength(15, MinimumLength = 3)]
+        [RegularExpression("^[a-zA-Z0-9_]+$", ErrorMessage = "Only Letters, Numbers and _ are allowed")]
+        public required string UserName { get; set; }
+        public string Bio { get; set; } = "";
+        public string? AvatarUrl { get; set; } = "";
     }
 
     public class ResponseUserDto
@@ -38,12 +42,14 @@ namespace TwitterClone.Application.DTOs
         public Guid? Id { get; set; }
         public string? FirstName { get; set; } = "";
         public string? LastName { get; set; } = "";
-
-        public string? Name { get; set; } = "";
+        public string? UserName { get; set; } = "";
+        public string? Bio { get; set; } = "";
+        public string? AvatarUrl { get; set; } = "";
         public string? Email { get; set; } = "";
         public string? Gender { get; set; } = "";
         public string? Phone { get; set; } = "";
         public DateTime? CreatedAt { get; set; }
         public DateTime? ModifiedAt { get; set; }
+
     }
 }

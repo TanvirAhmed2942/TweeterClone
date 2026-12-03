@@ -23,9 +23,7 @@ namespace TwitterClone.Application.Services
                || string.IsNullOrEmpty(createUserDto.FirstName)
                || string.IsNullOrEmpty(createUserDto.LastName)
                || string.IsNullOrEmpty(createUserDto.Email)
-               || string.IsNullOrEmpty(createUserDto.Password)
-               || string.IsNullOrEmpty(createUserDto.Gender)
-               || string.IsNullOrEmpty(createUserDto.Phone))
+               || string.IsNullOrEmpty(createUserDto.Password))
             {
                 return null;
             }
@@ -39,13 +37,12 @@ namespace TwitterClone.Application.Services
 
             var newUser = new CreateUserDto
             {
-                FirstName = createUserDto.FirstName,
-                LastName = createUserDto.LastName,
-                Email = createUserDto.Email,
+                FirstName = createUserDto.FirstName.Trim(),
+                LastName = createUserDto.LastName.Trim(),
+                Email = createUserDto.Email.Trim(),
+                UserName = createUserDto.UserName.Trim(),
 
-                Gender = createUserDto.Gender,
-                Phone = createUserDto.Phone,
-                Password = _passwordHasher.Hash(createUserDto.ToDto(), createUserDto.Password)
+                Password = _passwordHasher.Hash(createUserDto.ToDto(), createUserDto.Password).Trim()
             };
 
             var userCreated = _userRepository.CreateUser(newUser);
@@ -58,7 +55,7 @@ namespace TwitterClone.Application.Services
             {
                 Id = userCreated.Id,
                 Email = userCreated.Email,
-                Name = userCreated.FirstName + " " + userCreated.LastName,
+                UserName = userCreated.UserName,
                 Gender = userCreated.Gender,
                 Phone = userCreated.Phone
             };
@@ -88,7 +85,7 @@ namespace TwitterClone.Application.Services
             return new ResponseUserDto
             {
                 Id = userFound.Id,
-                Name = userFound.FirstName + " " + userFound.LastName,
+                UserName = userFound.UserName,
                 Email = userFound.Email,
                 Gender = userFound.Gender,
                 Phone = userFound.Phone
@@ -107,46 +104,49 @@ namespace TwitterClone.Application.Services
             return [.. users.Select(u => new ResponseUserDto
             {
                 Id = u.Id,
-                Name = u.FirstName + " " + u.LastName,
+                UserName = u.UserName,
                 Email = u.Email,
                 Gender = u.Gender,
                 Phone = u.Phone
             })];
         }
 
-        public ResponseUserDto? PatchUser(Guid userId, PatchUpdateUserDto patchUpdateUserDto)
-        {
-            if (patchUpdateUserDto == null)
-            {
-                return null;
-            }
+        //public ResponseUserDto? PatchUser(Guid userId, PatchUpdateUserDto patchUpdateUserDto)
+        //{
+        //    if (patchUpdateUserDto == null)
+        //    {
+        //        return null;
+        //    }
 
-            if (string.IsNullOrEmpty(patchUpdateUserDto.FirstName)
-                && string.IsNullOrEmpty(patchUpdateUserDto.LastName)
-                && string.IsNullOrEmpty(patchUpdateUserDto.Password)
-                && string.IsNullOrEmpty(patchUpdateUserDto.Gender)
-                && string.IsNullOrEmpty(patchUpdateUserDto.Phone))
-            {
-                return null;
-            }
+        //    if (string.IsNullOrEmpty(patchUpdateUserDto.FirstName)
+        //        && string.IsNullOrEmpty(patchUpdateUserDto.LastName)
+        //        && string.IsNullOrEmpty(patchUpdateUserDto.Password)
+        //        && string.IsNullOrEmpty(patchUpdateUserDto.Gender)
+        //        && string.IsNullOrEmpty(patchUpdateUserDto.Phone))
+        //    {
+        //        return null;
+        //    }
 
-            var patchedUser = _userRepository.PatchUser(userId, patchUpdateUserDto);
+        //    var patchedUser = _userRepository.PatchUser(userId, patchUpdateUserDto);
 
-            return new ResponseUserDto
-            {
-                Id = patchedUser?.Id,
-                Name = patchedUser?.FirstName + " " + patchedUser?.LastName,
-                Email = patchedUser?.Email,
-                Gender = patchedUser?.Gender,
-                Phone = patchedUser?.Phone
-            };
-        }
+        //    return new ResponseUserDto
+        //    {
+        //        Id = patchedUser?.Id,
+        //        UserName = patchedUser.UserName,
+        //        Email = patchedUser?.Email,
+        //        Gender = patchedUser?.Gender,
+        //        Phone = patchedUser?.Phone
+        //    };
+        //}
 
         public ResponseUserDto? UpdateUser(Guid userId, UpdateUserDto updateUserDto)
         {
             if (updateUserDto == null
                || string.IsNullOrEmpty(updateUserDto.FirstName)
                || string.IsNullOrEmpty(updateUserDto.LastName)
+               || string.IsNullOrEmpty(updateUserDto.UserName)
+               || string.IsNullOrEmpty(updateUserDto.Bio)
+               || string.IsNullOrEmpty(updateUserDto.AvatarUrl)
                || string.IsNullOrEmpty(updateUserDto.Password)
                || string.IsNullOrEmpty(updateUserDto.Gender)
                || string.IsNullOrEmpty(updateUserDto.Phone)
@@ -156,11 +156,22 @@ namespace TwitterClone.Application.Services
             }
 
             var updatedUser = _userRepository.ModifyUser(userId, updateUserDto);
+            if (updatedUser is null)
+            {
+                return null;
+            }
+
+
+
             return new ResponseUserDto
             {
                 Id = updatedUser?.Id,
-                Name = updatedUser?.FirstName + " " + updatedUser?.LastName,
+                FirstName = updatedUser?.FirstName,
+                LastName = updatedUser?.LastName,
+                UserName = updatedUser?.UserName,
                 Email = updatedUser?.Email,
+                Bio = updatedUser?.Bio,
+                AvatarUrl = updatedUser?.AvatarUrl,
                 Gender = updatedUser?.Gender,
                 Phone = updatedUser?.Phone
             };
