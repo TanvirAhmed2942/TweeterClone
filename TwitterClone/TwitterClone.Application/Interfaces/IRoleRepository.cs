@@ -7,6 +7,6 @@ namespace TwitterClone.Application.Interfaces
         Role? GetRoleByRoleName(string name);
         List<Role> GetAllRoles();
 
-        void AddRolePermission(RolePermissoin rolePermissoin);
+        void AddRolePermission(RolePermission rolePermission);
     }
 }

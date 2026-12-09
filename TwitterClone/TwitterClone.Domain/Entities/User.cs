@@ -60,7 +60,7 @@ namespace TwitterClone.Domain.Entities
 
 
         // EF Core constructor
-        private User() : base(Guid.Empty)
+        public User() : base(Guid.Empty)
         {
         }
 

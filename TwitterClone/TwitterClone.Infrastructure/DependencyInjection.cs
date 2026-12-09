@@ -43,6 +43,7 @@ namespace TwitterClone.Infrastructure
 
             services.AddScoped<ITokenService, JwtTokenService>();
             services.AddScoped<IPasswordHasher, PasswordHasher>();
+            services.AddScoped<IRoleRepository, RoleRepository>();
 
             return services;
         }

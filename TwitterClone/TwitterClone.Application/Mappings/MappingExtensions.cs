@@ -1,4 +1,5 @@
 ﻿using TwitterClone.Application.DTOs;
+using TwitterClone.Domain.Constants;
 using TwitterClone.Domain.Entities;
 
 namespace TwitterClone.Application.Mappings
@@ -9,6 +10,15 @@ namespace TwitterClone.Application.Mappings
         {
             if (user == null)
                 return null;
+
+            var userRoles = user.UserRoles ?? new List<UserRole>();
+            var roles = userRoles.Select(ur => ur.Role?.RoleNames ?? "").Where(r => !string.IsNullOrEmpty(r)).ToList();
+
+            var rolePermissions = userRoles.SelectMany(ur => ur.Role?.RolePermissions ?? new List<RolePermission>())
+                                           .Select(rp => rp.Permission?.PermissionNames ?? "")
+                                           .Where(p => !string.IsNullOrEmpty(p))
+                                           .Distinct()
+                                           .ToList();
 
             return new ResponseUserDto
             {
@@ -22,7 +32,9 @@ namespace TwitterClone.Application.Mappings
                 ModifiedAt = user.ModifiedAt,
                 UserName = user.UserName,
                 Bio = user.Bio,
-                AvatarUrl = user.AvatarUrl
+                AvatarUrl = user.AvatarUrl,
+                Roles = roles,
+                Permissions = rolePermissions
             };
         }
 
@@ -126,6 +138,19 @@ namespace TwitterClone.Application.Mappings
                 IsRead = notification.IsRead,
                 CreatedAt = notification.CreatedAt,
                 ModifiedAt = notification.ModifiedAt
+            };
+        }
+
+        public static RoleDto ToDto(this Role role)
+        {
+            return new RoleDto
+            {
+                Id = role.Id,
+                Name = role.RoleNames,
+                Permissions = role.RoleNames == RoleNames.SuperAdmin
+                    ? PermissionNames.All.ToList()
+                    : role.RolePermissions.Select(rp => rp.Permission.PermissionNames).ToList(),
+                Assignable = role.RoleNames != RoleNames.SuperAdmin,
             };
         }
     }
