@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using TwitterClone.Domain.Entities;
 
 namespace TwitterClone.Application.DTOs
 {
@@ -35,6 +36,8 @@ namespace TwitterClone.Application.DTOs
         public required string UserName { get; set; }
         public string Bio { get; set; } = "";
         public string? AvatarUrl { get; set; } = "";
+
+        public List<UserRole> UserRoles { get; set; } = new List<UserRole>();
     }
 
     public class ResponseUserDto

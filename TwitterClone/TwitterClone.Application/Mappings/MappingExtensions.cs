@@ -1,4 +1,5 @@
-﻿using TwitterClone.Application.DTOs;
+﻿using System.Diagnostics.CodeAnalysis;
+using TwitterClone.Application.DTOs;
 using TwitterClone.Domain.Constants;
 using TwitterClone.Domain.Entities;
 
@@ -6,6 +7,7 @@ namespace TwitterClone.Application.Mappings
 {
     public static class MappingExtensions
     {
+        [return: NotNullIfNotNull(nameof(user))]
         public static ResponseUserDto? ToDto(this User? user)
         {
             if (user == null)

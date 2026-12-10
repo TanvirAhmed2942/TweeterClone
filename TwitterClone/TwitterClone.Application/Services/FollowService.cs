@@ -66,14 +66,14 @@ namespace TwitterClone.Application.Services
         }
 
         // The users who follow the given user.
-        public List<ResponseUserDto?> GetFollowers(Guid userId)
+        public List<ResponseUserDto> GetFollowers(Guid userId)
         {
             return GetUsers(
                 _followRepository.GetFollows(null, userId).Select(f => f.FollowerId));
         }
 
         // The users the given user follows.
-        public List<ResponseUserDto?> GetFollowing(Guid userId)
+        public List<ResponseUserDto> GetFollowing(Guid userId)
         {
             return GetUsers(
                 _followRepository.GetFollows(userId, null).Select(f => f.FollowingId));
@@ -91,7 +91,7 @@ namespace TwitterClone.Application.Services
             return _followRepository.DeleteFollow(follow);
         }
 
-        private List<ResponseUserDto?> GetUsers(IEnumerable<Guid> userIds)
+        private List<ResponseUserDto> GetUsers(IEnumerable<Guid> userIds)
         {
             return userIds
                 .Select(id => _userRepository.FetchUserById(id))

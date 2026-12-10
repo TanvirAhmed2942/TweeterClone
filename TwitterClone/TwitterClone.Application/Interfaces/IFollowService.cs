@@ -7,8 +7,8 @@ namespace TwitterClone.Application.Interfaces
         FollowDto? CreateFollow(CreateFollowDto createFollowDto);
         FollowDto? GetFollowById(Guid id);
         List<FollowDto> GetFollows(Guid? followerId, Guid? followingId);
-        List<ResponseUserDto?> GetFollowers(Guid userId);
-        List<ResponseUserDto?> GetFollowing(Guid userId);
+        List<ResponseUserDto> GetFollowers(Guid userId);
+        List<ResponseUserDto> GetFollowing(Guid userId);
         bool DeleteFollow(Guid id);
     }
     public class CreateFollowDto
