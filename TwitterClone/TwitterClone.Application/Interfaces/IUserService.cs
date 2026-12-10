@@ -12,6 +12,8 @@ namespace TwitterClone.Application.Interfaces
 
         ResponseUserDto? UpdateUser(Guid userId, UpdateUserDto updateUserDto);
         //ResponseUserDto? PatchUser(Guid userId, PatchUpdateUserDto patchUpdateUserDto);
+
+        SetRolesResult SetRoles(Guid actorId, bool actorIsSuperAdmin, Guid userId, List<string> roleNames);
         bool DeleteUser(Guid userId);
     }
 }

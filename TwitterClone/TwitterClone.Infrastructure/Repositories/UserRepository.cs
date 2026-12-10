@@ -1,4 +1,5 @@
-﻿using TwitterClone.Application.DTOs;
+﻿using Microsoft.EntityFrameworkCore;
+using TwitterClone.Application.DTOs;
 using TwitterClone.Application.Interfaces;
 using TwitterClone.Domain.Entities;
 using TwitterClone.Infrastructure.Persistence;
@@ -36,12 +37,22 @@ namespace TwitterClone.Infrastructure.Repositories
 
         public User? FetchUserById(Guid userId)
         {
-            return _dbContext.Users.SingleOrDefault(u => u.Id == userId);
+            return _dbContext.Users
+                             .Include(u => u.UserRoles)
+                                .ThenInclude(ur => ur.Role)
+                                    .ThenInclude(r => r.RolePermissions)
+                                        .ThenInclude(rp => rp.Permission)
+                             .SingleOrDefault(u => u.Id == userId);
         }
 
         public User? FetchUserByEmail(string email)
         {
-            return _dbContext.Users.SingleOrDefault(u => u.Email == email);
+            return _dbContext.Users
+                             .Include(u => u.UserRoles)
+                                .ThenInclude(ur => ur.Role)
+                                    .ThenInclude(r => r.RolePermissions)
+                                        .ThenInclude(rp => rp.Permission)
+                             .SingleOrDefault(u => u.Email == email);
         }
 
 

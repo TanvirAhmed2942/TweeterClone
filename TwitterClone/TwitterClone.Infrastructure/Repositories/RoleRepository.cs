@@ -1,4 +1,5 @@
-﻿using TwitterClone.Application.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using TwitterClone.Application.Interfaces;
 using TwitterClone.Domain.Entities;
 using TwitterClone.Infrastructure.Persistence;
 
@@ -20,12 +21,19 @@ namespace TwitterClone.Infrastructure.Repositories
 
         public List<Role> GetAllRoles()
         {
-            return _dbContext.Roles.ToList();
+            return _dbContext.Roles
+                             .Include(r => r.RolePermissions)
+                                .ThenInclude(rp => rp.Permission)
+                             .AsNoTracking()
+                             .ToList();
         }
 
         public Role? GetRoleByRoleName(string name)
         {
-            var role = _dbContext.Roles.SingleOrDefault(r => r.RoleNames == name);
+            var role = _dbContext.Roles
+                                    .Include(r => r.RolePermissions)
+                                       .ThenInclude(rp => rp.Permission)
+                                    .SingleOrDefault(r => r.RoleNames == name);
             return role;
         }
     }
